@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block body %}
+  <a class="skip-link" href="#main-content">{{ t['a11y']['skip_content'] }}</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="{{ t['a11y']['main_navigation'] }}">
+      <a class="brand" href="#top" aria-label="{{ t['a11y']['home_label'] }}"><img
+          src="{{ asset_prefix }}favicon.svg" alt=""></a>
+
+      <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+        <span class="sr-only">{{ t['a11y']['open_menu'] }}</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-links" id="primary-menu">
+        <a href="#about"><span>01.</span> {{ t['nav']['about'] }}</a>
+        <a href="#experience"><span>02.</span> {{ t['nav']['experience'] }}</a>
+        <a href="#projects"><span>03.</span> {{ t['nav']['projects'] }}</a>
+        <a href="#education"><span>04.</span> {{ t['nav']['education'] }}</a>
+        <a href="#contact"><span>05.</span> {{ t['nav']['contact'] }}</a>
+        <a class="resume-link" href="{{ site['cv_url'] }}" target="_blank" rel="noopener noreferrer">{{ t['common']['cv'] }}</a>
+        {% include "components/language_switcher.html" %}
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">{{ t['hero']['eyebrow'] }}</p>
+      <h1 id="hero-title">{{ t['hero']['name'] }}</h1>
+      <p class="hero-heading">{{ t['hero']['heading'] }}</p>
+      <p class="hero-specialties">{{ t['hero']['specialties'] }}</p>
+      <p class="hero-copy">{{ t['hero']['copy'] }}</p>
+      <a class="button" href="#projects">{{ t['hero']['cta'] }}</a>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 class="section-title" id="about-title"><span>01.</span> {{ t['about']['title'] }}</h2>
+        <div class="body-copy">
+          {% for paragraph in t['about']['paragraphs'] %}<p>{{ paragraph }}</p>{% endfor %}
+        </div>
+        <p class="intro-label">{{ t['about']['intro_label'] }}</p>
+        <div class="skills-groups">
+          <section class="skills-group" aria-labelledby="technologies-title">
+            <h3 id="technologies-title">{{ t['about']['technologies_title'] }}</h3>
+            <ul class="skills-list">
+              {% for technology in t['about']['technologies'] %}<li>{{ technology }}</li>{% endfor %}
+            </ul>
+          </section>
+          <section class="skills-group" aria-labelledby="expertise-title">
+            <h3 id="expertise-title">{{ t['about']['expertise_title'] }}</h3>
+            <ul class="skills-list">
+              {% for item in t['about']['expertise'] %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container narrow" id="experience" aria-labelledby="experience-title">
+      <h2 class="section-title" id="experience-title"><span>02.</span> {{ t['experience']['title'] }}</h2>
+
+      {% for job in site['experiences'] %}
+      {% set copy = t['experience']['entries'][job['id']] %}
+      <article class="experience-card">
+        <h3 class="role">{{ copy['role'] }} <span>@ <a href="{{ job['url'] }}" target="_blank"
+              rel="noopener noreferrer">{{ job['organization'] }}</a></span></h3>
+        <p class="experience-date"><time datetime="{{ job['start'] }}">{{ job['start'] }}</time>{% if job['end'] != job['start'] %}&ndash;<time datetime="{{ job['end'] }}">{{ job['end'] }}</time>{% endif %}</p>
+        <p class="muted">{{ copy['summary'] }}</p>
+        <p class="experience-stack">{{ job['stack'] | join(' · ') }}</p>
+        <ul class="detail-list">
+          {% for detail in copy['details'] %}<li>{{ detail }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title"><span>03.</span> {{ t['projects']['title'] }}</h2>
+      <p class="section-intro">{{ t['projects']['intro_prefix'] }} <a href="{{ site['github_profile_url'] }}"
+          target="_blank" rel="noopener noreferrer">{{ t['projects']['profile_link'] }}</a>.</p>
+      <div class="project-grid">
+        {% for project in site['projects'] %}
+        {% set copy = t['projects']['entries'][project['id']] %}
+        <article class="project-card">
+          <p class="repo-type">{{ copy['type'] }}</p>
+          <h3>{{ project['name'] }}</h3>
+          <p>{{ copy['description'] }}</p>
+          <ul class="project-tags" aria-label="{{ t['a11y']['project_skills'] }}">
+            {% for tag in copy['tags'] %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+          <a href="{{ project['url'] }}" target="_blank" rel="noopener noreferrer"
+            aria-label="{{ t['a11y']['view_repository'] | replace('{project}', project['name']) }}">{{ copy['link'] }}</a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section container two-column credentials" id="education" aria-labelledby="education-title">
+      <div>
+        <h2 class="section-title" id="education-title"><span>04.</span> {{ t['education']['title'] }}</h2>
+        {% for course in site['education'] %}
+        {% set copy = t['education']['entries'][course['id']] %}
+        <article class="education-item">
+          <h3>{{ copy['degree'] }}</h3>
+          <p><a href="{{ course['url'] }}" target="_blank" rel="noopener noreferrer">{{ course['institution'] }}</a><br><span
+              class="education-date">{{ course['start'] }}&ndash;{{ course['end'] }}</span><br>{{ copy['description'] }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <div>
+        <h2 class="section-title compact"><span>+</span> {{ t['certifications']['title'] }}</h2>
+        <p>{{ t['certifications']['summary'] }}</p>
+        <a class="text-link" href="{{ events_url }}">{{ t['certifications']['view_all'] }} <span aria-hidden="true">-&gt;</span></a>
+      </div>
+    </section>
+
+    <section class="contact container" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">{{ t['contact']['eyebrow'] }}</p>
+      <h2 id="contact-title">{{ t['contact']['title'] }}</h2>
+      <p>{{ t['contact']['copy'] }}</p>
+      <a class="button" href="mailto:{{ site['contact_email'] }}">{{ t['contact']['cta'] }}</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="social-links">
+      {% for social in site['social_links'] %}<a href="{{ social['url'] }}" target="_blank" rel="noopener noreferrer">{{ social['name'] }}</a>{% endfor %}
+    </div>
+    <p>{{ t['common']['footer_credit'] }} <span id="year">{{ build_year }}</span></p>
+  </footer>
+{% endblock %}

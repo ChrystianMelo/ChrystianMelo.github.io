@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ t['locale']['html_lang'] }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ t['meta'][page_key]['description'] }}">
+  <meta name="theme-color" content="#0a192f">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% for language in languages %}<link rel="alternate" hreflang="{{ language['code'] }}" href="{{ alternate_urls[language['code']] }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternate_urls[default_locale] }}">
+  <meta property="og:title" content="{{ t['meta'][page_key]['title'] }}">
+  <meta property="og:description" content="{{ t['meta'][page_key]['og_description'] }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:site_name" content="{{ site['owner'] }}">
+  <meta property="og:locale" content="{{ t['locale']['og_locale'] }}">
+  <meta property="og:locale:alternate" content="{{ t['locale']['og_alternate_locale'] }}">
+  <meta property="og:image" content="{{ site['site_url'] }}/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="{{ t['meta'][page_key]['image_alt'] }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ t['meta'][page_key]['title'] }}">
+  <meta name="twitter:description" content="{{ t['meta'][page_key]['og_description'] }}">
+  <meta name="twitter:image" content="{{ site['site_url'] }}/preview.png">
+  <meta name="twitter:image:alt" content="{{ t['meta'][page_key]['image_alt'] }}">
+  <title>{{ t['meta'][page_key]['title'] }}</title>
+  <link rel="icon" href="{{ asset_prefix }}favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ asset_prefix }}styles.css">
+  {% if auto_detect_language %}<script src="{{ asset_prefix }}language-redirect.js"></script>{% endif %}
+</head>
+
+<body data-menu-open-label="{{ t['a11y']['open_menu'] }}"
+  data-menu-close-label="{{ t['a11y']['close_menu'] }}">
+  {% block body %}{% endblock %}
+  <script src="{{ asset_prefix }}scripts.js"></script>
+</body>
+
+</html>

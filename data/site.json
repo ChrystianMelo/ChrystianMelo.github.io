@@ -1,0 +1,104 @@
+{
+  "site_url": "https://chrystianmelo.github.io",
+  "owner": "Chrystian Melo",
+  "contact_email": "ochrystianmelo@gmail.com",
+  "github_profile_url": "https://github.com/chrystianmelo",
+  "cv_url": "/cv.pdf",
+  "languages": [
+    {
+      "code": "en",
+      "label": "EN"
+    },
+    {
+      "code": "pt-BR",
+      "label": "PT-BR"
+    }
+  ],
+  "social_links": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/chrystianmelo"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/chrystianmelo/"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "csr",
+      "organization": "Centro de Sensoriamento Remoto (CSR), UFMG",
+      "url": "https://csr.ufmg.br/",
+      "start": "2020",
+      "end": "2026",
+      "stack": ["C++", "Java", "CMake", "GDAL", "Linux", "Git"]
+    },
+    {
+      "id": "patreo",
+      "organization": "PATREO, UFMG",
+      "url": "https://dcc.ufmg.br/pattern-recognition-and-earth-observation/",
+      "start": "2019",
+      "end": "2019",
+      "stack": ["Python", "NumPy", "SciPy", "Matplotlib"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "delivery_dispatch",
+      "name": "DeliveryDispatch",
+      "url": "https://github.com/ChrystianMelo/DeliveryDispatch"
+    },
+    {
+      "id": "remote_sensing_pca",
+      "name": "RemoteSensingPCA",
+      "url": "https://github.com/ChrystianMelo/RemoteSensingPCA"
+    },
+    {
+      "id": "metalmax",
+      "name": "Metalmax",
+      "url": "https://github.com/ChrystianMelo/Metalmax"
+    }
+  ],
+  "education": [
+    {
+      "id": "bsc",
+      "institution": "Universidade Federal de Minas Gerais — UFMG",
+      "url": "https://www.ufmg.br/",
+      "start": "2020",
+      "end": "2026"
+    },
+    {
+      "id": "technical",
+      "institution": "COLTEC — UFMG",
+      "url": "https://www.coltec.ufmg.br/",
+      "start": "2016",
+      "end": "2019"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "healthcare_data",
+      "file": "Certificados/DataAnalysisInHealthCare.pdf"
+    },
+    {
+      "id": "ai_health",
+      "file": "Certificados/InteligenciaArtificialSaude.pdf"
+    },
+    {
+      "id": "climate_crisis",
+      "file": "Certificados/ResolvendoACriseClimatica.pdf"
+    },
+    {
+      "id": "modeling_simulation",
+      "file": "Certificados/V_SIMPOSIO_EM_MODELAGEM.pdf"
+    },
+    {
+      "id": "dinamica_ego",
+      "file": "Certificados/DinamicaEGO.pdf"
+    },
+    {
+      "id": "conecta_pretalab",
+      "file": "Certificados/ConectaPretaLab.pdf"
+    }
+  ]
+}

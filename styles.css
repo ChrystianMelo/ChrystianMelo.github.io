@@ -151,6 +151,30 @@ button:focus-visible {
   padding: 10px 15px;
 }
 
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--slate);
+  font: 0.7rem var(--font-mono);
+  white-space: nowrap;
+}
+
+.language-link {
+  padding-block: 5px;
+}
+
+.language-link.is-active {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.event-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .resume-link:hover,
 .button:hover {
   background: rgba(100, 255, 218, 0.09);
@@ -559,6 +583,23 @@ button:focus-visible {
     font-size: 0.9rem;
   }
 
+  .nav-links .language-switcher {
+    font-size: 0.8rem;
+  }
+
+  .certificates-nav {
+    gap: 16px;
+  }
+
+  .event-nav-actions {
+    gap: 10px;
+  }
+
+  .event-nav-actions .resume-link {
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+
   .hero {
     padding-block: 80px;
   }
@@ -586,6 +627,20 @@ button:focus-visible {
 }
 
 @media (max-width: 420px) {
+  .certificates-nav .brand {
+    width: 36px;
+    height: 36px;
+  }
+
+  .event-nav-actions {
+    gap: 8px;
+  }
+
+  .event-nav-actions .resume-link,
+  .event-nav-actions .language-switcher {
+    font-size: 0.62rem;
+  }
+
   .section-title {
     white-space: normal;
   }

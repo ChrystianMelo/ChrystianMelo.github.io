@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block body %}
+  <a class="skip-link" href="#certificates">{{ t['a11y']['skip_certificates'] }}</a>
+  <header class="site-header">
+    <nav class="nav container certificates-nav" aria-label="{{ t['a11y']['certification_navigation'] }}">
+      <a class="brand" href="{{ home_url }}" aria-label="{{ t['a11y']['home_label'] }}"><img
+          src="{{ asset_prefix }}favicon.svg" alt=""></a>
+      <div class="event-nav-actions">
+        <a class="resume-link" href="{{ home_url }}#education">{{ t['common']['back_to_portfolio'] }}</a>
+        {% include "components/language_switcher.html" %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="section container" id="certificates">
+    <h1 class="section-title"><span>+</span> {{ t['certifications']['title'] }}</h1>
+    <p class="section-intro">{{ t['certifications']['page_intro'] }}</p>
+    <div class="project-grid certificate-grid">
+      {% for certificate in site['certificates'] %}
+      <article class="project-card">
+        <p class="repo-type">{{ t['common']['certificate'] }}</p>
+        <h2>{{ t['certifications']['entries'][certificate['id']] }}</h2>
+        <a href="{{ asset_prefix }}{{ certificate['file'] }}" target="_blank" rel="noopener noreferrer">{{ t['common']['open_certificate'] }} <span aria-hidden="true">-&gt;</span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+{% endblock %}

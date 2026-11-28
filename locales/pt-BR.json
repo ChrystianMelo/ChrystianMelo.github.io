@@ -1,0 +1,169 @@
+{
+  "locale": {
+    "code": "pt-BR",
+    "html_lang": "pt-BR",
+    "og_locale": "pt_BR",
+    "og_alternate_locale": "en_US"
+  },
+  "language": {
+    "selector_label": "Selecionar idioma",
+    "names": {
+      "en": "Inglês",
+      "pt-BR": "Português brasileiro"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Chrystian Melo | Engenheiro de Software de Pesquisa",
+      "description": "Portfólio de Chrystian Melo, engenheiro de software de pesquisa especializado em sistemas científicos e geoespaciais.",
+      "og_description": "Software científico, sistemas geoespaciais e computação de alto desempenho.",
+      "image_alt": "Chrystian Melo — Engenharia de Software e Computação Científica"
+    },
+    "events": {
+      "title": "Certificações | Chrystian Melo",
+      "description": "Cursos, eventos e certificações concluídos por Chrystian Melo.",
+      "og_description": "Cursos, eventos e formação complementar em tecnologia e computação científica.",
+      "image_alt": "Certificações concluídas por Chrystian Melo"
+    }
+  },
+  "a11y": {
+    "skip_content": "Pular para o conteúdo",
+    "skip_certificates": "Pular para os certificados",
+    "main_navigation": "Navegação principal",
+    "certification_navigation": "Navegação da página de certificações",
+    "home_label": "Chrystian Melo, página inicial",
+    "open_menu": "Abrir menu de navegação",
+    "close_menu": "Fechar menu de navegação",
+    "project_skills": "Competências do projeto",
+    "view_repository": "Ver o repositório do projeto {project} no GitHub"
+  },
+  "common": {
+    "cv": "CV",
+    "back_to_portfolio": "Voltar ao portfólio",
+    "certificate": "Certificado",
+    "open_certificate": "Abrir certificado",
+    "footer_credit": "Projetado e desenvolvido por Chrystian Melo"
+  },
+  "nav": {
+    "about": "Sobre",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "education": "Formação",
+    "contact": "Contato"
+  },
+  "hero": {
+    "eyebrow": "Olá, meu nome é",
+    "name": "Chrystian Melo.",
+    "heading": "Integro matemática à engenharia de software.",
+    "specialties": "Engenharia de Software · C++ · Python · Computação Científica",
+    "copy": "Sou engenheiro de software com formação em Matemática Computacional e experiência no desenvolvimento de software complexo e confiável. Atuo com C++, Python, computação científica e arquitetura de software, transformando desafios técnicos em soluções eficientes e fáceis de manter.",
+    "cta": "Conheça meu trabalho"
+  },
+  "about": {
+    "title": "Sobre mim",
+    "paragraphs": [
+      "Sou engenheiro de software com formação em Matemática Computacional e combino raciocínio matemático com experiência prática no desenvolvimento de sistemas de software complexos.",
+      "Meu trabalho tem se concentrado no desenvolvimento de software científico, desde o projeto e a manutenção de componentes em C++ até a construção de fluxos de simulação, o processamento de dados geoespaciais e a melhoria da confiabilidade e do desempenho do software.",
+      "Gosto de resolver problemas desafiadores, compreender sistemas desde seus fundamentos e transformar requisitos complexos em software claro, eficiente e fácil de manter."
+    ],
+    "intro_label": "Tecnologias e áreas de especialização:",
+    "technologies_title": "Tecnologias",
+    "technologies": [
+      "C++, Python, Java",
+      "CMake, Git, Linux",
+      "GDAL, GEOS, PROJ"
+    ],
+    "expertise_title": "Especialidades",
+    "expertise": [
+      "Arquitetura de software",
+      "Computação científica",
+      "Algoritmos numéricos",
+      "Processamento geoespacial"
+    ]
+  },
+  "experience": {
+    "title": "Onde trabalhei",
+    "entries": {
+      "csr": {
+        "role": "Engenheiro de Software de Pesquisa",
+        "summary": "Sistemas científicos e geoespaciais para pesquisa ambiental e climática",
+        "details": [
+          "Desenvolvi e otimizei componentes centrais do Dinamica EGO, uma plataforma de modelagem geoespacial de alto desempenho.",
+          "Construí pipelines em C++ para processamento de rasters em grande escala, incluindo recorte, reamostragem e reconstrução.",
+          "Implementei comunicação entre processos por memória compartilhada para reduzir a latência e aumentar a vazão.",
+          "Implementei algoritmos espaciais, aprimorei a robustez numérica e contribuí com testes unitários em toda a base de código."
+        ]
+      },
+      "patreo": {
+        "role": "Pesquisador de Iniciação Científica",
+        "summary": "Visualização científica e monitoramento de sistemas computacionais",
+        "details": [
+          "Desenvolvi ferramentas em Python para visualização científica e monitoramento de desempenho de sistemas computacionais, utilizando NumPy, SciPy e Matplotlib."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "title": "Projetos selecionados",
+    "intro_prefix": "Uma seleção do meu trabalho. Para conhecer outros projetos, visite meu",
+    "profile_link": "perfil no GitHub",
+    "entries": {
+      "delivery_dispatch": {
+        "type": "Python · Algoritmos · Geoespacial",
+        "description": "Sistema de despacho geoespacial que utiliza indexação Geohash e uma Trie compactada para identificar entregadores próximos.",
+        "tags": ["Geohash", "Trie compactada", "Busca espacial"],
+        "link": "Ver repositório"
+      },
+      "remote_sensing_pca": {
+        "type": "Python · Computação Numérica",
+        "description": "Processamento de imagens Landsat 9 com PCA baseada em álgebra linear e classificação por K-Means.",
+        "tags": ["PCA", "Álgebra linear", "K-Means"],
+        "link": "Ver repositório"
+      },
+      "metalmax": {
+        "type": "C++ · Algoritmos em Grafos",
+        "description": "Sistema de análise de redes elétricas desenvolvido em C++, com algoritmos em grafos e técnicas de fluxo máximo para avaliar a capacidade da rede, identificar conexões críticas e detectar demanda de energia não atendida.",
+        "tags": ["Edmonds-Karp", "Fluxo máximo", "Análise de gargalos"],
+        "link": "Ver repositório"
+      }
+    }
+  },
+  "education": {
+    "title": "Formação acadêmica",
+    "entries": {
+      "bsc": {
+        "degree": "Bacharelado em Matemática Computacional",
+        "description": "Algoritmos, métodos numéricos, sistemas dinâmicos e modelagem geoambiental."
+      },
+      "technical": {
+        "degree": "Curso Técnico em Desenvolvimento de Sistemas",
+        "description": "Algoritmos, estruturas de dados e desenvolvimento de software."
+      }
+    }
+  },
+  "certifications": {
+    "title": "Certificações",
+    "summary": "Formação complementar em ciência de dados, inteligência artificial e modelagem computacional.",
+    "view_all": "Ver certificados",
+    "page_intro": "Cursos, eventos e formação complementar.",
+    "entries": {
+      "healthcare_data": "Análise de Dados na Área da Saúde",
+      "ai_health": "Inteligência Artificial e Saúde",
+      "climate_crisis": "Resolvendo a Crise Climática",
+      "modeling_simulation": "Modelagem e Simulação",
+      "dinamica_ego": "Dinamica EGO",
+      "conecta_pretalab": "Conecta PretaLab"
+    }
+  },
+  "contact": {
+    "eyebrow": "05. E agora?",
+    "title": "Vamos conversar.",
+    "copy": "Tenho interesse em oportunidades e conversas relacionadas a engenharia de software, computação científica, sistemas de alto desempenho e desafios técnicos complexos.",
+    "cta": "Enviar e-mail"
+  },
+  "legacy_redirect": {
+    "title": "Projetos | Chrystian Melo",
+    "message": "Esta página foi movida para",
+    "link": "Projetos selecionados"
+  }
+}

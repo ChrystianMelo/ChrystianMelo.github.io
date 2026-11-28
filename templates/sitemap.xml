@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for page in sitemap_pages %}
+  <url>
+    <loc>{{ page['loc'] }}</loc>
+{% for language in languages %}
+    <xhtml:link rel="alternate" hreflang="{{ language['code'] }}" href="{{ page['alternates'][language['code']] }}" />
+{% endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ page['alternates'][default_locale] }}" />
+  </url>
+{% endfor %}
+</urlset>

@@ -1,0 +1,169 @@
+{
+  "locale": {
+    "code": "en",
+    "html_lang": "en",
+    "og_locale": "en_US",
+    "og_alternate_locale": "pt_BR"
+  },
+  "language": {
+    "selector_label": "Select language",
+    "names": {
+      "en": "English",
+      "pt-BR": "Brazilian Portuguese"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Chrystian Melo | Research Software Engineer",
+      "description": "Portfolio of Chrystian Melo, a Research Software Engineer specializing in scientific and geospatial systems.",
+      "og_description": "Scientific software, geospatial systems, and high-performance computing.",
+      "image_alt": "Chrystian Melo — Software Engineering and Scientific Computing"
+    },
+    "events": {
+      "title": "Certifications | Chrystian Melo",
+      "description": "Courses, events, and certifications completed by Chrystian Melo.",
+      "og_description": "Courses, events, and complementary education in technology and scientific computing.",
+      "image_alt": "Certifications completed by Chrystian Melo"
+    }
+  },
+  "a11y": {
+    "skip_content": "Skip to content",
+    "skip_certificates": "Skip to certificates",
+    "main_navigation": "Main navigation",
+    "certification_navigation": "Certification page navigation",
+    "home_label": "Chrystian Melo, home",
+    "open_menu": "Open navigation menu",
+    "close_menu": "Close navigation menu",
+    "project_skills": "Project skills",
+    "view_repository": "View {project} repository on GitHub"
+  },
+  "common": {
+    "cv": "CV",
+    "back_to_portfolio": "Back to portfolio",
+    "certificate": "Certificate",
+    "open_certificate": "Open certificate",
+    "footer_credit": "Designed and built by Chrystian Melo"
+  },
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Hi, my name is",
+    "name": "Chrystian Melo.",
+    "heading": "I bring mathematics to software engineering.",
+    "specialties": "Software Engineering · C++ · Python · Scientific Computing",
+    "copy": "I'm a Software Engineer with a background in Computational Mathematics and experience building complex, reliable software. I work across C++, Python, scientific computing and software architecture, turning challenging technical problems into efficient, maintainable solutions.",
+    "cta": "Explore my work"
+  },
+  "about": {
+    "title": "About me",
+    "paragraphs": [
+      "I'm a software engineer with a background in Computational Mathematics, combining mathematical reasoning with hands-on experience building complex software systems.",
+      "My work has focused on scientific software development, from designing and maintaining C++ components to building simulation workflows, processing geospatial data and improving software reliability and performance.",
+      "I enjoy solving challenging problems, understanding systems from the ground up and transforming complex requirements into clean, efficient and maintainable software."
+    ],
+    "intro_label": "Technologies and expertise:",
+    "technologies_title": "Technologies",
+    "technologies": [
+      "C++, Python, Java",
+      "CMake, Git, Linux",
+      "GDAL, GEOS, PROJ"
+    ],
+    "expertise_title": "Expertise",
+    "expertise": [
+      "Software architecture",
+      "Scientific computing",
+      "Numerical algorithms",
+      "Geospatial processing"
+    ]
+  },
+  "experience": {
+    "title": "Where I have worked",
+    "entries": {
+      "csr": {
+        "role": "Research Software Engineer",
+        "summary": "Scientific and geospatial systems for environmental and climate research",
+        "details": [
+          "Developed and optimized core components of Dinamica EGO, a high-performance geospatial modeling platform.",
+          "Built C++ pipelines for large-scale raster processing, including cropping, resampling and reconstruction.",
+          "Engineered shared-memory interprocess communication to reduce latency and improve throughput.",
+          "Implemented spatial algorithms, improved numerical robustness and contributed unit tests across the codebase."
+        ]
+      },
+      "patreo": {
+        "role": "Undergraduate Student Researcher",
+        "summary": "Scientific visualization and computing-systems monitoring",
+        "details": [
+          "Developed Python-based tools for scientific visualization and computing-system performance monitoring, leveraging NumPy, SciPy and Matplotlib."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "title": "Selected projects",
+    "intro_prefix": "Selected work. For more projects, visit my",
+    "profile_link": "GitHub profile",
+    "entries": {
+      "delivery_dispatch": {
+        "type": "Python · Algorithms · Geospatial",
+        "description": "Geospatial dispatch system using Geohash indexing and a compressed Trie to identify nearby couriers.",
+        "tags": ["Geohash", "Compressed Trie", "Spatial search"],
+        "link": "View repository"
+      },
+      "remote_sensing_pca": {
+        "type": "Python · Numerical Computing",
+        "description": "Landsat 9 image processing with PCA based on linear algebra and K-Means classification.",
+        "tags": ["PCA", "Linear algebra", "K-Means"],
+        "link": "View repository"
+      },
+      "metalmax": {
+        "type": "C++ · Graph Algorithms",
+        "description": "An electrical network analysis system built in C++, using graph algorithms and maximum-flow techniques to evaluate network capacity, identify critical connections and detect unmet energy demand.",
+        "tags": ["Edmonds-Karp", "Maximum flow", "Bottleneck analysis"],
+        "link": "View repository"
+      }
+    }
+  },
+  "education": {
+    "title": "Education",
+    "entries": {
+      "bsc": {
+        "degree": "BSc in Computational Mathematics",
+        "description": "Algorithms, numerical methods, dynamical systems, and geo-environmental modeling."
+      },
+      "technical": {
+        "degree": "Technical Diploma in Systems Development",
+        "description": "Algorithms, data structures, and software development."
+      }
+    }
+  },
+  "certifications": {
+    "title": "Certifications",
+    "summary": "Additional training in data science, artificial intelligence and computational modeling.",
+    "view_all": "View certificates",
+    "page_intro": "Courses, events, and complementary education.",
+    "entries": {
+      "healthcare_data": "Data Analysis in Health Care",
+      "ai_health": "Artificial Intelligence and Health",
+      "climate_crisis": "Solving the Climate Crisis",
+      "modeling_simulation": "Modeling and Simulation",
+      "dinamica_ego": "Dinamica EGO",
+      "conecta_pretalab": "Conecta PretaLab"
+    }
+  },
+  "contact": {
+    "eyebrow": "05. What is next?",
+    "title": "Let's talk.",
+    "copy": "I am open to opportunities and conversations involving software engineering, scientific computing, high-performance systems and complex technical challenges.",
+    "cta": "Send an email"
+  },
+  "legacy_redirect": {
+    "title": "Projects | Chrystian Melo",
+    "message": "This page has moved to",
+    "link": "Selected projects"
+  }
+}

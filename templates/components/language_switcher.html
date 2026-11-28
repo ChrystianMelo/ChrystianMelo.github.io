@@ -1,0 +1,9 @@
+<div class="language-switcher" role="group" aria-label="{{ t['language']['selector_label'] }}">
+  {% for language in languages %}<a class="language-link{% if active_locale == language['code'] %} is-active{% endif %}"
+    href="{{ language_urls[language['code']] }}" lang="{{ language['code'] }}" hreflang="{{ language['code'] }}" data-language="{{ language['code'] }}"
+    data-preserve-hash="{{ 'true' if preserve_hash else 'false' }}"
+    {% if active_locale == language['code'] %}aria-current="page"{% endif %}
+    aria-label="{{ t['language']['names'][language['code']] }}">{{ language['label'] }}</a>{% if not loop.last %}
+  <span aria-hidden="true">/</span>{% endif %}
+  {% endfor %}
+</div>
