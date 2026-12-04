@@ -3,7 +3,10 @@
   "owner": "Chrystian Melo",
   "contact_email": "ochrystianmelo@gmail.com",
   "github_profile_url": "https://github.com/chrystianmelo",
-  "cv_url": "/cv.pdf",
+  "cv_urls": {
+    "en": "/cv-en.pdf",
+    "pt-BR": "/cv-pt-br.pdf"
+  },
   "languages": [
     {
       "code": "en",

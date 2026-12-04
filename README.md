@@ -38,7 +38,8 @@ python -m http.server 8000 --directory dist
 Acesse `http://localhost:8000`. A opção `--allow-missing-cv` é útil quando o PDF ainda não foi compilado localmente. Para validar também o link do CV, gere os PDFs em `documents/`, execute o build novamente e remova essa opção:
 
 ```powershell
-latexmk -pdf -cd documents/cv.tex
+latexmk -pdf -cd documents/cv-en.tex
+latexmk -pdf -cd documents/cv-pt-br.tex
 python build.py
 python scripts/validate_site.py dist
 ```

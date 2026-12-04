@@ -93,7 +93,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--allow-missing-cv",
         action="store_true",
-        help="Permit a local build without the CI-generated cv.pdf.",
+        help="Permit a local build without the CI-generated CV PDFs.",
     )
     return parser.parse_args()
 
@@ -165,7 +165,7 @@ def validate() -> list[str]:
             target, fragment = resolved
             if not target.exists():
                 relative_target = target.relative_to(site_dir).as_posix()
-                if args.allow_missing_cv and relative_target == "cv.pdf":
+                if args.allow_missing_cv and relative_target in {"cv-en.pdf", "cv-pt-br.pdf"}:
                     continue
                 errors.append(
                     f"Broken local reference in {page.as_posix()} ({tag}): {reference}"
