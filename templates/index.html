@@ -21,7 +21,7 @@
         <a href="#projects"><span>03.</span> {{ t['nav']['projects'] }}</a>
         <a href="#education"><span>04.</span> {{ t['nav']['education'] }}</a>
         <a href="#contact"><span>05.</span> {{ t['nav']['contact'] }}</a>
-        <a class="resume-link" href="{{ site['cv_urls'][active_locale] }}"{% if active_locale == 'pt-BR' %} download{% else %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ t['common']['cv'] }}</a>
+        <a class="resume-link" href="{{ site['cv_urls'][active_locale] }}" target="_blank" rel="noopener noreferrer">{{ t['common']['cv'] }}</a>
         {% include "components/language_switcher.html" %}
       </div>
     </nav>
