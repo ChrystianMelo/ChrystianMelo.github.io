@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,xcolor,listings,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{182A3A}
+\definecolor{accent}{HTML}{175E72}
+\definecolor{muted}{HTML}{526473}
+\definecolor{codebg}{HTML}{F2F5F7}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Region-Based Raster Loading: Performance Benchmark},pdfauthor={Chrystian Paulo Ferreira de Melo}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted} DINAMICA EGO / TECHNICAL BENCHMARK}
+\rhead{\small\color{muted} 09 DEC 2026}
+\cfoot{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.17}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,rulecolor=\color{codebg},columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,xleftmargin=4pt,xrightmargin=4pt,aboveskip=5pt,belowskip=5pt}
+\newcommand{\sect}[1]{\vspace{5pt}{\large\bfseries\color{accent} #1}\par\vspace{1pt}}
+\begin{document}
+{\small\bfseries\color{accent} PERFORMANCE ENGINEERING}\par
+{\huge\bfseries\color{ink} Region-Based Raster Loading}\par
+{\Large\color{muted} Performance benchmark in Dinamica EGO}\par
+\vspace{3pt}
+{\normalsize Chrystian Paulo Ferreira de Melo \hfill December 9, 2026}\par
+\vspace{6pt}\hrule\vspace{5pt}
+
+\sect{1. Objective}
+Evaluate the performance of the C++ region-based raster loading feature developed for Dinamica EGO against the conventional workflow of loading an entire raster and then cropping it. Both workflows target the same geographic extent and save a GeoTIFF output. The feature supports continuous and categorical maps; this benchmark evaluates a continuous elevation raster only.
+
+\sect{2. Input dataset}
+The input is the NOAA ETOPO 2022 global relief model, version 1, at 30 arc-second resolution (surface elevation). The original GeoTIFF was downloaded as \texttt{etopo.tif}.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Source file & \texttt{ETOPO\_2022\_v1\_30s\_N90W180\_surface.tif} \\
+File size on disk & Approximately 1.5 GiB (\texttt{ls -lh}) \\
+Original dimensions & 43,200 $\times$ 21,600 pixels (933,120,000 pixels) \\
+Data type / bands & Float32 / 1 band \\
+Spatial resolution & 30 arc-seconds ($1/120$ degree per pixel) \\
+Selected extent & Longitude $[-100,-10]$; latitude $[-60,12]$ \\
+Cropped dimensions & 10,800 $\times$ 8,640 pixels (93,312,000 pixels) \\
+Selected proportion & 10\% of original raster pixels \\
+\bottomrule
+\end{tabularx}
+
+{\small\href{https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif}{NOAA ETOPO 2022 -- original GeoTIFF download}.}\par
+
+\sect{3. Execution environment and measurement}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Software & Dinamica EGO 8.14.1.20261102 (Order of Opossum) \\
+Build & 936962448 \\
+Operating system & Linux; distribution and CPU model not recorded here \\
+Memory & 7.6 GiB total RAM; 2.0 GiB configured swap \\
+Execution settings & 4 workers; granularity 8; Memory Only allocation \\
+Parallelism & Parallel functors, steps and maps enabled \\
+Tools & Dinamica EGO console, GNU Time, GDAL and Python 3 \\
+Protocol & 10 runs per workflow; alternating order; medians; no explicit OS cache flush \\
+\bottomrule
+\end{tabularx}
+
+GNU Time measured wall-clock execution time and peak resident set size (RSS) of the timed process. GDAL was used to inspect the raster outputs, and Python 3 to summarize the benchmark measurements. The console was used for both workflows, with identical execution settings.
+
+\newpage
+\sect{4. Benchmark workflows}
+Both models use the same input raster, the same extent (upper-left: $-100,12$; lower-right: $-10,-60$), the same memory preference and equivalent output settings. The only intended difference is when the spatial subset is selected.
+
+\textbf{Baseline -- full loading followed by cropping (\texttt{baseline.ego}).} The complete raster is loaded into memory, then \texttt{CropMapToExtents} selects the target region before saving it.
+\begin{lstlisting}
+Script {{
+    fullMap := LoadMap "etopo.tif" .none .preferMemory;
+
+    croppedMap := CropMapToExtents fullMap -100 12 -10 -60;
+
+    SaveMap croppedMap "baseline-output.tif" 0 .none .no;
+}};
+\end{lstlisting}
+
+\textbf{Region-based loading (\texttt{cropped.ego}).} The extent is passed directly to \texttt{LoadMap}, avoiding full-raster loading before the crop is available.
+\begin{lstlisting}
+Script {{
+    croppedMap := LoadMap "etopo.tif"
+        .none .preferMemory 0
+        -100 12 -10 -60;
+
+    SaveMap croppedMap "cropped-output.tif" 0 .none .no;
+}};
+\end{lstlisting}
+
+The models were executed from the directory containing \texttt{etopo.tif} using the same console launcher (\texttt{run-ego.sh}), configured for four workers and Memory Only allocation. Example invocations:
+\begin{lstlisting}
+/usr/bin/time -v ./run-ego.sh "$PWD/baseline.ego"
+/usr/bin/time -v ./run-ego.sh "$PWD/cropped.ego"
+\end{lstlisting}
+
+\sect{5. Results}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Baseline} & \textbf{Region-based} & \textbf{Reduction} \\
+\midrule
+Wall-clock execution time & 8.34 s & 1.57 s & 81.19\% \\
+Peak RSS & 4.11 GiB & 0.71 GiB & 82.77\% \\
+\bottomrule
+\end{tabularx}
+\vspace{5pt}
+\noindent\colorbox{codebg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\strut\textbf{\color{accent} 5.32$\times$ execution speedup}\hspace{15pt}\textbf{\color{accent} 3.40 GiB less peak RSS}\strut}}
+
+\sect{6. Output validation and conclusion}
+Both reported initial runs completed successfully. GDAL inspection showed matching dimensions, geographic extent, pixel size, Float32 data type, WGS 84 + EGM2008 coordinate system, NoData value ($-99999$) and band checksum (11345). Matching checksums support consistency but do not establish pixel-by-pixel equality; a separate exact comparison was not confirmed.
+
+For the tested 10\% subset of a 933-million-pixel raster, direct region-based loading reduced peak RSS by approximately 83\% and accelerated end-to-end execution by 5.3$\times$. These results include raster saving and console execution overhead and should not be interpreted as isolated loading time or generalized to other datasets without further testing.
+\end{document}
